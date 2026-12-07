@@ -1,6 +1,18 @@
-#include "push_swap.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: abenabda <abenabda@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 19:32:03 by abenabda          #+#    #+#             */
+/*   Updated: 2026/12/07 15:54:48 by abenabda         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-t_node	*new_node(int value)
+#include "../push_swap.h"
+
+t_node	*create_node(int value)
 {
 	t_node	*node;
 
@@ -10,26 +22,6 @@ t_node	*new_node(int value)
 	node->value = value;
 	node->next = NULL;
 	return (node);
-}
-
-int	stack_add_back(t_node **stack, int value)
-{
-	t_node	*node;
-	t_node	*last;
-
-	node = new_node(value);
-	if (!node)
-		return (0);
-	if (!*stack)
-	{
-		*stack = node;
-		return (1);
-	}
-	last = *stack;
-	while (last->next)
-		last = last->next;
-	last->next = node;
-	return (1);
 }
 
 int	has_duplicate(t_node *stack, int value)
@@ -43,14 +35,35 @@ int	has_duplicate(t_node *stack, int value)
 	return (0);
 }
 
-void	free_stack(t_node **stack)
+int	stack_add_back(t_node **stack, int value)
 {
-	t_node	*tmp;
+	t_node	*node;
+	t_node	*last;
 
-	while (*stack)
+	node = create_node(value);
+   
+	if (!node)
+		return (0);
+	if (!(*stack))
 	{
-		tmp = (*stack)->next;
-		free(*stack);
-		*stack = tmp;
+		*stack = node;
+		return (1);
 	}
+	last = *stack;
+	while (last->next)
+		last = last->next;
+	last->next = node;
+	return (1);
+}
+
+void free_stack(t_node **lst)
+{
+    t_node *tmp;
+    
+    while (*lst)
+    {
+        tmp = (*lst)->next;
+        free(*lst);
+        *lst = tmp;
+    }
 }
