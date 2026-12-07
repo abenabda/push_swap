@@ -6,11 +6,11 @@
 /*   By: abenabda <abenabda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 13:00:00 by abenabda          #+#    #+#             */
-/*   Updated: 2026/11/05 13:00:00 by abenabda         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:40:16 by abenabda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include "../ft_printf.h"
 
 static int	ft_puthex_base(unsigned long n, int is_upper)
 {

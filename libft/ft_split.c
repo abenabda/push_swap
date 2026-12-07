@@ -6,11 +6,11 @@
 /*   By: abenabda <abenabda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 18:02:24 by abenabda          #+#    #+#             */
-/*   Updated: 2026/10/19 20:14:59 by abenabda         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:41:25 by abenabda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../libft.h"
 
 static int	ft_word_len(char const *s, char c)
 {

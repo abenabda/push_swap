@@ -6,11 +6,11 @@
 /*   By: abenabda <abenabda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 10:19:29 by abenabda          #+#    #+#             */
-/*   Updated: 2026/10/19 17:21:32 by abenabda         ###   ########.fr       */
+/*   Updated: 2026/12/07 19:41:14 by abenabda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../libft.h"
 
 void	ft_bzero(void *s, size_t n)
 {
