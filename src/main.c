@@ -6,7 +6,7 @@
 /*   By: abenabda <abenabda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:44:24 by abenabda          #+#    #+#             */
-/*   Updated: 2026/12/08 15:16:21 by abenabda         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:48:20 by abenabda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	init_input(int *flags, int *count)
 
 int	main(int argc, char **argv)
 {
-	// float disorder;
+	float disorder;
 	int flags[5];
 	int count[11];
 	t_node *a;
@@ -40,8 +40,7 @@ int	main(int argc, char **argv)
 	// disorder = function kat7sbo
 	// if(disorder != 0)
 	//     function  kadir lina algo
-	// if(flag[4] == 1)
-	//     fucntion kadir bench
-
+    free_stack(&a);
+    free_stack(&b);
 	return (0);
 }
