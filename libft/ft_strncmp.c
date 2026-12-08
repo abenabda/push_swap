@@ -6,11 +6,11 @@
 /*   By: abenabda <abenabda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/14 09:40:13 by abenabda          #+#    #+#             */
-/*   Updated: 2026/10/23 23:54:39 by abenabda         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:50:19 by abenabda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../libft.h"
 
 int	ft_strncmp(char const *s1, char const *s2, size_t n)
 {

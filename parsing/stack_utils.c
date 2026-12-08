@@ -6,7 +6,7 @@
 /*   By: abenabda <abenabda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:32:03 by abenabda          #+#    #+#             */
-/*   Updated: 2026/12/07 15:54:48 by abenabda         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:08:11 by abenabda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,22 @@ int	has_duplicate(t_node *stack, int value)
 	}
 	return (0);
 }
+int	is_a_command(char *split, int *flags)
+{
+	if (ft_strncmp(split, "--simple", sizeof("--simple")) == 0)
+		flags[0] = 1;
+	else if (ft_strncmp(split, "--medium", sizeof("--medium")) == 0)
+		flags[1] = 1;
+	else if (ft_strncmp(split, "--complex", sizeof("--complex")) == 0)
+		flags[2] = 1;
+	else if (ft_strncmp(split, "--adaptive", sizeof("--adaptive")) == 0)
+		flags[3] = 1;
+	else if (ft_strncmp(split, "--bench", sizeof("--bench")) == 0)
+		flags[4] = 1;
+	else
+		return (0);
+	return (1);
+}
 
 int	stack_add_back(t_node **stack, int value)
 {
@@ -41,7 +57,6 @@ int	stack_add_back(t_node **stack, int value)
 	t_node	*last;
 
 	node = create_node(value);
-   
 	if (!node)
 		return (0);
 	if (!(*stack))
@@ -56,14 +71,14 @@ int	stack_add_back(t_node **stack, int value)
 	return (1);
 }
 
-void free_stack(t_node **lst)
+void	free_stack(t_node **lst)
 {
-    t_node *tmp;
-    
-    while (*lst)
-    {
-        tmp = (*lst)->next;
-        free(*lst);
-        *lst = tmp;
-    }
+	t_node	*tmp;
+
+	while (*lst)
+	{
+		tmp = (*lst)->next;
+		free(*lst);
+		*lst = tmp;
+	}
 }

@@ -6,7 +6,7 @@
 /*   By: abenabda <abenabda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 18:09:27 by abenabda          #+#    #+#             */
-/*   Updated: 2026/12/07 15:57:44 by abenabda         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:07:13 by abenabda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ void	free_split(char **split)
 	free(split);
 }
 
-int	add_value(t_node **a, char **split)
+int	add_value(t_node **a, char **split, int *flags)
 {
 	int	i;
 	int	value;
@@ -80,15 +80,18 @@ int	add_value(t_node **a, char **split)
 	i = 0;
 	while (split[i])
 	{
-		if (!is_valid_number(split[i]) || !ft_to_int(split[i], &value)
-			|| !has_duplicate(*a, value) || !stack_add_back(a, value))
-            return (0);
-        i++;
+		if (!is_a_command(split[i], flags))
+		{
+			if (!is_valid_number(split[i]) || !ft_to_int(split[i], &value)
+				|| has_duplicate(*a, value) || !stack_add_back(a, value))
+				return (0);
+		}
+		i++;
 	}
-    return (1);
+	return (1);
 }
 
-int	parsing_input(char **argv, int argc, t_node **a)
+int	parsing_input(char **argv, int argc, t_node **a, int *flags)
 {
 	char	**split;
 	int		i;
@@ -99,15 +102,13 @@ int	parsing_input(char **argv, int argc, t_node **a)
 		split = ft_split(argv[i], ' ');
 		if (!split)
 			return (0);
-		if (!add_value(a, split))
+		if (!add_value(a, split, flags))
 		{
-            free_split(split);
-			ft_printf("Times itterate throught %d\n", i); 
-            return (0);
+			free_split(split);
+			return (0);
 		}
-		ft_printf("Times itterate throught %d\n", i); 
-        free_split(split);
-        i++;
+		free_split(split);
+		i++;
 	}
-    return (1);
+	return (1);
 }
