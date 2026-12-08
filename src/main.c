@@ -6,7 +6,7 @@
 /*   By: abenabda <abenabda@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 15:44:24 by abenabda          #+#    #+#             */
-/*   Updated: 2026/12/08 14:50:01 by abenabda         ###   ########.fr       */
+/*   Updated: 2026/12/08 15:16:21 by abenabda         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,16 +37,6 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
 	}
-	if (flags[0] == 1)
-		ft_printf("Flag 1");
-	else if (flags[1] == 1)
-		ft_printf("Flag 2");
-	else if (flags[2] == 1)
-		ft_printf("Flag 3");
-	else if (flags[3] == 1)
-		ft_printf("Flag 3");
-	else if (flags[4] == 1)
-		ft_printf("Flag 4");
 	// disorder = function kat7sbo
 	// if(disorder != 0)
 	//     function  kadir lina algo
