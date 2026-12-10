@@ -14,13 +14,43 @@
 
 void pa(t_node **a, t_node **b)
 {
-    if (!(*b))
+    if (!a || !b || !(*b))
         return ;
-    
-    
+    push(b, a);
+    ft_printf("pa\n");
 }
 
-void push(t_node **from_stack, t_node  **to_stack)
+void pb(t_node **a, t_node **b)
 {
-       
+    if (!a || !b || !(*a))
+        return ;
+    push(a, b);
+    ft_printf("pb\n");
+}
+
+void ra(t_node **a)
+{
+    if (!a || !(*a))
+        return ;
+    rotate(a);
+    ft_printf("ra\n");
+}
+
+void rb(t_node **b)
+{
+    if (!b || !(*b))
+        return ;
+    rotate(b);
+    ft_printf("rb\n");
+}
+
+void rr(t_node **a, t_node **b)
+{
+    if (!a || !b)
+        return ;
+    if ((!*a || !(*a)->next) && (!*b || !(*b)->next))
+        return ;
+    rotate(a);
+    rotate(b);
+    ft_printf("rr\n");
 }

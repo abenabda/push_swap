@@ -30,4 +30,12 @@ void				free_split(char **split);
 void				free_stack(t_node **lst);
 int					is_a_command(char *split, int *flags);
 
+void 				push(t_node **from_stack, t_node  **to_stack);
+void    			rotate(t_node **stack);
+
+t_node				*ft_lstlast(t_node *lst);
+void				ft_lstadd_front(t_node **lst, t_node *new);
+void				ft_lstadd_back(t_node **lst, t_node *new);
+
+
 #endif
