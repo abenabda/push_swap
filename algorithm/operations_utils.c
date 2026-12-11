@@ -62,3 +62,32 @@ void    rotate(t_node **stack)
     tmp->next = NULL;
     ft_lstadd_back(stack, tmp);
 }
+
+void    swap(t_node **stack)
+{
+    t_node  *first;
+    t_node  *second;
+
+    if (!stack || !(*stack) || !(*stack)->next)
+        return ;
+    first = *stack;
+    second = first->next;
+    first->next = second->next;
+    second->next = first;
+    *stack = second;
+}
+void    reverse_rotate(t_node **stack)
+{
+    t_node  *last;
+    t_node  *second_last;
+
+    if (!stack || !(*stack) || !(*stack)->next)
+        return ;
+    second_last = *stack;
+    while (second_last->next->next)
+        second_last = second_last->next;
+    last = second_last->next;
+    second_last->next = NULL;
+    last->next = *stack;
+    *stack = last;
+}

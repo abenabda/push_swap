@@ -32,6 +32,23 @@ int					is_a_command(char *split, int *flags);
 
 void 				push(t_node **from_stack, t_node  **to_stack);
 void    			rotate(t_node **stack);
+void    			swap(t_node **stack);
+void    			reverse_rotate(t_node **stack);
+float  				compute_disorder(t_node *a);
+
+
+void 				pa(t_node **a, t_node **b);
+void 				pb(t_node **a, t_node **b);
+void 				sa(t_node **a);
+void 				sb(t_node **b);
+void 				ss(t_node **a, t_node **b);
+void 				ra(t_node **a);
+void 				rb(t_node **b);
+void 				rr(t_node **a, t_node **b);
+void 				rra(t_node **a);
+void 				rrb(t_node **b);
+void 				rrr(t_node **a, t_node **b);
+
 
 t_node				*ft_lstlast(t_node *lst);
 void				ft_lstadd_front(t_node **lst, t_node *new);
