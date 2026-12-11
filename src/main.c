@@ -20,7 +20,7 @@ void	init_input(int *flags, int *count)
 
 int	main(int argc, char **argv)
 {
-	float disorder;
+	// float disorder;
 	int flags[5];
 	int count[11];
 	t_node *a;
@@ -37,7 +37,8 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
 	}
-	// disorder = function kat7sbo
+	ra(&a);
+	// disorder = compute_disorder(a);
 	// if(disorder != 0)
 	//     function  kadir lina algo
     free_stack(&a);
