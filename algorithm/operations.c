@@ -44,13 +44,13 @@ void rb(t_node **b)
     ft_printf("rb\n");
 }
 
-void rr(t_node **a, t_node **b)
+void	rr(t_node **a, t_node **b)
 {
-    if (!a || !b)
-        return ;
-    if ((!*a || !(*a)->next) && (!*b || !(*b)->next))
-        return ;
-    rotate(a);
-    rotate(b);
-    ft_printf("rr\n");
+	if (!a || !b)
+		return ;
+	if ((!*a || !(*a)->next) && (!*b || !(*b)->next))
+		return ;
+	rotate(a);
+	rotate(b);
+	ft_printf("rr\n");
 }

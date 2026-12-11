@@ -37,7 +37,6 @@ int	main(int argc, char **argv)
 		write(2, "Error\n", 6);
 		return (1);
 	}
-	ra(&a);
 	// disorder = compute_disorder(a);
 	// if(disorder != 0)
 	//     function  kadir lina algo
