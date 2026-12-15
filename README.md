@@ -66,6 +66,18 @@ input it prints `OK` if A is sorted and B is empty, or `KO` otherwise.
 An invalid argument, unknown move or missing newline produces `Error`
 on standard error. With no arguments the checker exits silently.
 
+## Contributions
+
+This project was completed by two learners working together.
+
+| Learner | Contributions |
+| --- | --- |
+| **abenabda** | Argument parsing and error handling, the eleven stack operations (`sa` to `rrr`), and the **Complex** algorithm (binary radix sort). |
+| **ghtourham** | The **Simple** algorithm (minimum extraction), the **Medium** algorithm (chunk-based sorting) and the `--bench` benchmark mode. |
+
+Both learners reviewed each other's code and can explain every part of it,
+including the algorithms they did not write.
+
 ## How the strategies work
 
 Before the first move, the program counts pairs where a larger number
@@ -123,3 +135,17 @@ total stack storage and O(1) additional sorting space.
   [selection sort](https://xlinux.nist.gov/dads/HTML/selectionSort.html),
   [bucket sort](https://xlinux.nist.gov/dads/HTML/bucketsort.html) and
   [radix sort](https://xlinux.nist.gov/dads/HTML/radixsort.html).
+
+### How AI was used
+
+AI tools were used as a reviewer and a clean-up helper, not as the author
+of the project. The algorithms and the overall design were written by us.
+
+- **Checking correctness:** we asked an AI assistant to review our code and
+  to suggest test cases (small inputs, reversed input, negative numbers,
+  boundary integers, invalid arguments). We ran those tests ourselves with
+  the checker and compared results.
+- **Improving rough code:** we used AI to point out clumsy or repetitive
+  parts of our code and to suggest simpler versions. We reviewed every
+  suggestion, kept only what we understood, and tested it again before
+  keeping it.
