@@ -20,6 +20,7 @@ t_node	*create_node(int value)
 	if (!node)
 		return (NULL);
 	node->value = value;
+	node->index = 0;
 	node->next = NULL;
 	return (node);
 }
@@ -34,18 +35,19 @@ int	has_duplicate(t_node *stack, int value)
 	}
 	return (0);
 }
+
 int	is_a_command(char *split, int *flags)
 {
 	if (ft_strncmp(split, "--simple", sizeof("--simple")) == 0)
-		flags[0] = 1;
+		flags[SIMPLE]++;
 	else if (ft_strncmp(split, "--medium", sizeof("--medium")) == 0)
-		flags[1] = 1;
+		flags[MEDIUM]++;
 	else if (ft_strncmp(split, "--complex", sizeof("--complex")) == 0)
-		flags[2] = 1;
+		flags[COMPLEX]++;
 	else if (ft_strncmp(split, "--adaptive", sizeof("--adaptive")) == 0)
-		flags[3] = 1;
+		flags[ADAPTIVE]++;
 	else if (ft_strncmp(split, "--bench", sizeof("--bench")) == 0)
-		flags[4] = 1;
+		flags[BENCH]++;
 	else
 		return (0);
 	return (1);

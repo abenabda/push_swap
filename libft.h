@@ -18,8 +18,6 @@
 # include <stdint.h>
 # include <limits.h>
 
-
-
 size_t	ft_strlen(const char *s);
 void	ft_bzero(void *s, size_t n);
 char	*ft_strrchr(const char *s, int c);

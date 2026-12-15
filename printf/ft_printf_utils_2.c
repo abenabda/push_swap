@@ -11,8 +11,9 @@
 /* ************************************************************************** */
 
 #include "../ft_printf.h"
+#include <stdint.h>
 
-static int	ft_puthex_base(unsigned long n, int is_upper)
+static int	ft_puthex_base(uintptr_t n, int is_upper)
 {
 	int	count;
 	int	ret;
@@ -48,7 +49,7 @@ int	ft_putptr_len(void *ptr)
 	count = ft_putstr_len("0x");
 	if (count < 0)
 		return (-1);
-	ret = ft_puthex_base((unsigned long)ptr, 0);
+	ret = ft_puthex_base((uintptr_t)ptr, 0);
 	if (ret < 0)
 		return (-1);
 	return (count + ret);
