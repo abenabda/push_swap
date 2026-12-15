@@ -1,0 +1,5 @@
+*.o
+*.a
+/push_swap
+*.dSYM/
+__pycache__/

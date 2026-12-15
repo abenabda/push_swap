@@ -1,0 +1,45 @@
+{
+  "correctness": {
+    "--simple exhaustive 1..6": 873,
+    "--simple randomized/edge": 349,
+    "--medium exhaustive 1..6": 873,
+    "--medium randomized/edge": 349,
+    "CLI/error/default checks": 45
+  },
+  "benchmarks": {
+    "--simple n=100": {
+      "trials": 100,
+      "min": 1234,
+      "mean": 1468.8,
+      "max": 1683,
+      "pass_threshold": 2000,
+      "under_threshold": 100
+    },
+    "--medium n=100": {
+      "trials": 100,
+      "min": 754,
+      "mean": 810.94,
+      "max": 864,
+      "pass_threshold": 2000,
+      "under_threshold": 100
+    },
+    "--simple n=500": {
+      "trials": 100,
+      "min": 30033,
+      "mean": 32193.56,
+      "max": 34989,
+      "pass_threshold": 12000,
+      "under_threshold": 0
+    },
+    "--medium n=500": {
+      "trials": 100,
+      "min": 7846,
+      "mean": 8074.4,
+      "max": 8305,
+      "pass_threshold": 12000,
+      "under_threshold": 100
+    }
+  },
+  "total_process_runs": 2889,
+  "status": "PASS"
+}
