@@ -116,12 +116,6 @@ ranks take O(n²) CPU time before sorting, and a linked-list rotation can
 traverse several nodes. All methods reuse the same n nodes, with O(n)
 total stack storage and O(1) additional sorting space.
 
-## Contributors
-
-- **abenabda** wrote the input parser, linked stacks, operations, disorder
-  calculation and initial program setup, and integrated libft and ft_printf.
-- **ghtourham** added the original README and team credits.
-
 ## Resources
 
 - 42 Push_swap subject, version 1.2, sections VI through VIII.
