@@ -14,9 +14,9 @@
 
 static int	ft_to_int(char *s, int *out)
 {
-	long	result;
-	int		sign;
-	int		i;
+	long long	result;
+	int			sign;
+	int			i;
 
 	result = 0;
 	sign = 1;
@@ -30,8 +30,8 @@ static int	ft_to_int(char *s, int *out)
 	while (s[i])
 	{
 		result = result * 10 + (s[i] - '0');
-		if ((sign == 1 && result > INT_MAX) || (sign == -1 &&
-				-result < INT_MIN))
+		if ((sign == 1 && result > INT_MAX)
+			|| (sign == -1 && result * sign < INT_MIN))
 			return (0);
 		i++;
 	}
@@ -110,5 +110,6 @@ int	parsing_input(char **argv, int argc, t_node **a, int *flags)
 		free_split(split);
 		i++;
 	}
-	return (1);
+	return (*a && flags[BENCH] <= 1 && flags[SIMPLE] + flags[MEDIUM]
+		+ flags[COMPLEX] + flags[ADAPTIVE] <= 1);
 }
