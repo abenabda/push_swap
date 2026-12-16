@@ -45,14 +45,12 @@ static void	run_sort(t_node **a, t_node **b, int *flags, int *count)
 	if (disorder != 0)
 	{
 		size = set_indexes(*a);
-		if (size <= 3)
-			sort_small(a, count);
-		else if (strategy == SIMPLE)
+		if (size <= 5 || strategy == SIMPLE)
 			simple_sort(a, b, size, count);
 		else if (strategy == MEDIUM)
 			medium_sort(a, b, size, count);
 		else
-			complex_sort(a, b, size, count);
+			radix_sort(a, b, 0, count);
 	}
 	if (flags[BENCH])
 		print_bench(disorder, strategy, flags[ADAPTIVE], count);

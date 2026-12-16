@@ -74,12 +74,11 @@ void				rrb(t_node **b, int *count);
 void				rrr(t_node **a, t_node **b, int *count);
 
 int					is_sorted(t_node *stack);
-void				sort_small(t_node **a, int *count);
 int					set_indexes(t_node *a);
 int					distance_to(t_node *stack, int rank, int size);
 void				simple_sort(t_node **a, t_node **b, int size, int *count);
 void				medium_sort(t_node **a, t_node **b, int size, int *count);
-void				complex_sort(t_node **a, t_node **b, int size, int *count);
+void				radix_sort(t_node **a, t_node **b, int bit, int *count);
 void				print_bench(double disorder, int strategy, int adaptive,
 						int *count);
 

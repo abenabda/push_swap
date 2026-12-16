@@ -88,7 +88,12 @@ are out of order, so the default strategy selects Medium at **40.00%**.
 Each node's `index` is its rank, the number of values smaller than it.
 The same example has ranks `1 3 0 4 2`. Ranks let all three methods handle
 negative values and large gaps without changing the original integers.
-Two or three values use a shared base case with at most two moves.
+All strategies share a base case for up to five values. With four or five
+values, move the smallest values to B until three remain, sort those in
+at most two moves, then restore B. Each extraction needs at most two
+rotations and two pushes including the return trip. This gives a maximum
+of six moves for four values and ten for five. The benchmark still reports
+the selected strategy and its general complexity.
 
 ### Adaptive selection
 
@@ -107,6 +112,19 @@ sorted, which helps when few pairs are out of order. Sort the last three
 values if needed, then push everything back. The smallest value returns
 last and ends up on top. Each extraction takes at most half a turn of A
 and a push. Summing over the shrinking stack gives O(n²) moves.
+
+Even a nearly sorted input can put consecutive ranks far apart. Before
+extracting, Simple estimates the rotations by walking A as a circle and
+skipping ranks that would already be on B. The estimate uses the shorter
+direction for each rank and stops as soon as it exceeds 8n rotations.
+
+Above that threshold, Simple first groups ranks by their five highest
+bits using the same stable passes as Complex. For 500 values this puts
+ranks 0–15 together, then 16–31, and so on. Minimum extraction now works
+within each group. Five passes usually cost about 7.5n moves, so the 8n
+threshold avoids paying for them on easy inputs. They add at most 10n
+moves, and the number of groups stays fixed at up to 32. The overall
+upper bound remains O(n²).
 
 **Medium** processes chunks of twice the integer square root of n ranks.
 A sweep of A pushes the current chunk to B and rotates past larger ranks.
@@ -138,14 +156,10 @@ total stack storage and O(1) additional sorting space.
 
 ### How AI was used
 
-AI tools were used as a reviewer and a clean-up helper, not as the author
-of the project. The algorithms and the overall design were written by us.
-
-- **Checking correctness:** we asked an AI assistant to review our code and
-  to suggest test cases (small inputs, reversed input, negative numbers,
-  boundary integers, invalid arguments). We ran those tests ourselves with
-  the checker and compared results.
-- **Improving rough code:** we used AI to point out clumsy or repetitive
-  parts of our code and to suggest simpler versions. We reviewed every
-  suggestion, kept only what we understood, and tested it again before
-  keeping it.
+- AI assisted with code review, cleanup and test cases for small inputs,
+  reversed input, negative numbers, integer boundaries and invalid arguments.
+- An AI assistant ran [Push-Swap-Tester](https://github.com/gemartin99/Push-Swap-Tester),
+  checked benchmark counts and tested all permutations up to six values.
+- The assistant extended the shared base case to five values and added the
+  rotation estimate and optional rank grouping to Simple. It also adapted
+  the radix routine so grouping can start at a higher bit.
