@@ -12,12 +12,25 @@
 
 #include "../push_swap.h"
 
-void	complex_sort(t_node **a, t_node **b, int size, int *count)
+static int	stack_size(t_node *node)
 {
-	int	bit;
+	int	size;
+
+	size = 0;
+	while (node)
+	{
+		size++;
+		node = node->next;
+	}
+	return (size);
+}
+
+void	radix_sort(t_node **a, t_node **b, int bit, int *count)
+{
+	int	size;
 	int	left;
 
-	bit = 0;
+	size = stack_size(*a);
 	while (((size - 1) >> bit) && !is_sorted(*a))
 	{
 		left = size;
