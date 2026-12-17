@@ -1,4 +1,4 @@
-*This project has been created as part of the 42 curriculum by abenabda, ghtourham.*
+*This project has been created as part of the 42 curriculum by abenabda, ghtourha.*
 
 # push_swap
 
@@ -73,7 +73,7 @@ This project was completed by two learners working together.
 | Learner | Contributions |
 | --- | --- |
 | **abenabda** | Argument parsing and error handling, the eleven stack operations (`sa` to `rrr`), and the **Complex** algorithm (binary radix sort). |
-| **ghtourham** | The **Simple** algorithm (minimum extraction), the **Medium** algorithm (chunk-based sorting) and the `--bench` benchmark mode. |
+| **ghtourha** | The **Simple** algorithm (minimum extraction), the **Medium** algorithm (chunk-based sorting) and the `--bench` benchmark mode. |
 
 Both learners reviewed each other's code and can explain every part of it,
 including the algorithms they did not write.
